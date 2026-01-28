@@ -1,0 +1,64 @@
+TYPESCRIPT:
+
+valid identifiers:
+
+firstName
+first_name
+num1
+&dollar;result
+
+unique Keywords:
+var
+let
+get
+function
+const
+default
+constructor
+type
+as
+export
+module
+in 
+any
+number
+yield
+typeof
+
+
+-----------------------------------
+PS C:\Users\Ramachandra> Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
+PS C:\Users\Ramachandra> Get-ExecutionPolicy -List
+
+        Scope ExecutionPolicy
+        ----- ---------------
+MachinePolicy       Undefined
+   UserPolicy       Undefined
+      Process       Undefined
+  CurrentUser    RemoteSigned
+ LocalMachine       Undefined
+
+
+PS C:\Users\Ramachandra> npx playwright --version
+npx : File C:\Users\Ramachandra\Desktop\VS_CODE_INSIDER\node-v24.11.1-win-x64\node-v24.11.1-win-x64\npx.ps1 cannot be
+loaded. The file C:\Users\Ramachandra\Desktop\VS_CODE_INSIDER\node-v24.11.1-win-x64\node-v24.11.1-win-x64\npx.ps1 is
+not digitally signed. You cannot run this script on the current system. For more information about running scripts and
+setting execution policy, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:1 char:1
++ npx playwright --version
++ ~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+PS C:\Users\Ramachandra> Unblock-File "C:\Users\Ramachandra\Desktop\VS_CODE_INSIDER\node-v24.11.1-win-x64\node-v24.11.1-win-x64\npx.ps1"
+PS C:\Users\Ramachandra> npx playwright --version
+Need to install the following packages:
+playwright@1.57.0
+Ok to proceed? (y) Y
+
+Version 1.57.0
+PS C:\Users\Ramachandra>np.cmd
+
+Yes — you can absolutely use  directly instead of . It will work fine because:
+• 	 is the actual Windows batch file that launches npm.
+• 	 is just a PowerShell shim, and that’s the one being blocked by your execution policy.
+• 	By calling , you bypass the unsigned script issue entirely.

@@ -1,0 +1,142 @@
+playwright-ts-enterprise/
+│
+├── package.json
+├── tsconfig.json
+├── playwright.config.ts
+├── .env
+│
+├── docs/
+│   ├── migration-checklist.md
+│   ├── team-onboarding.md
+│   ├── framework-architecture.md
+│   └── coding-standards.md
+│
+├── src/
+│   ├── core/
+│   │   ├── fixtures.ts
+│   │   ├── hooks.ts
+│   │   └── env.ts
+│   │
+│   ├── pages/
+│   │   ├── LoginPage.ts
+│   │   └── DashboardPage.ts
+│   │
+│   ├── tests/
+│   │   ├── ui/
+│   │   │   └── login.spec.ts
+│   │   │
+│   │   ├── api/
+│   │   │   └── login.api.spec.ts
+│   │   │
+│   │   └── bdd/
+│   │       ├── features/
+│   │       │   └── UI_Playwright_Test.feature
+│   │       ├── steps/
+│   │       │   ├── ui.steps.ts
+│   │       │   ├── api.steps.ts
+│   │       │   └── db.steps.ts
+│   │       └── hooks.ts
+│   │
+│   ├── utils/
+│   │   ├── api/
+│   │   │   ├── apiClient.ts
+│   │   │   ├── baseApi.ts
+│   │   │   ├── auth.api.ts
+│   │   │   ├── apiUtils.ts
+│   │   │   └── payloads/
+│   │   │       └── login.payload.ts
+│   │   │
+│   │   ├── db/
+│   │   │   ├── dbClient.ts
+│   │   │   └── dbValidator.ts
+│   │   │
+│   │   └── data/
+│   │       ├── excelReader.ts
+│   │       └── jsonReader.ts
+│
+└── README.md
+
+
+npm install dotenv --save-dev
+npm install @types/node --save-dev 
+npm install @playwright/test --save-dev   OR (npm install -D @playwright/test)
+- Install Playwright Test Run this in your project root:
+-(This adds Playwright Test to your devDependencies.)
+
+npx playwright install
+- Install browsers (needed for Playwright to run)
+- (This downloads Chromium, Firefox, and WebKit.)
+
+npm ls @playwright/test
+- Verify installation
+
+npm install -D @playwright/test
+npx playwright install
+npm install -D typescript ts-node
+npm install -D allure-playwright
+npx tsc --init
+(Initialize TS config:)
+
+Run this specific test file:
+npx playwright test src/ui/tests/login.spec.ts
+
+Or use the UI tests script:
+npm run test:ui
+
+To run with browser visible:
+npx playwright test src/ui/tests/login.spec.ts --headed
+
+To debug the test:
+npx playwright test src/ui/tests/login.spec.ts --debug
+
+# Run all UI tests in debug mode
+npx playwright test src/ui/tests/ --debug
+
+# Debug with headed browser (see visual changes)
+npx playwright test src/ui/tests/login.spec.ts --headed --debug
+
+# Debug specific test by name
+npx playwright test -g "User should login successfully" --debug
+
+# Debug with trace viewer (records complete execution)
+npx playwright test src/ui/tests/login.spec.ts --trace on
+
+3. DEBUG CONTROLS IN INSPECTOR:
+Step Over (F10) - Execute current line, move to next
+Step Into (F11) - Go into function calls
+Step Out (Shift+F11) - Exit current function
+Continue (F8) - Run until next breakpoint or test end
+Pause - Halt execution
+
+4.Format the Code
+	Shift+Alt+F
+	
+5.Allure Report:
+View Allure Report (from existing results):
+npm run allure:serve
+or
+allure serve allure-results
+
+Generate Fresh Allure Report + View:
+# Run tests first (generates allure-results)
+npx playwright test src/ui/tests/login.spec.ts
+
+# Then serve the report
+npm run allure:serve
+
+Clean up and generate fresh Allure report:
+# Clean old results and run tests
+Remove-Item -Path allure-results -Recurse -Force -ErrorAction SilentlyContinue; npx playwright test src/ui/tests/login.spec.ts; npm.cmd run allure:serve
+
+Or run them separately:
+# Clean
+Remove-Item -Path allure-results -Recurse -Force
+
+# Run tests (generates new allure-results)
+npx playwright test src/ui/tests/login.spec.ts
+
+# View report
+npm run allure:serve
+
+
+
